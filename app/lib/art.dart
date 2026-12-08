@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -283,6 +285,8 @@ class _GoldTileState extends State<GoldTile> {
 
 enum Scene { mosque, kaaba, mihrab }
 
+enum _Layer { back, still, front }
+
 /// Sky colours for the time of day, so the prayer page looks like the prayer it is waiting for.
 List<Color> skyFor(DateTime t) {
   final h = t.hour + t.minute / 60;
@@ -303,28 +307,62 @@ class LivingScene extends StatefulWidget {
   State<LivingScene> createState() => _LivingSceneState();
 }
 
-class _LivingSceneState extends State<LivingScene> with SingleTickerProviderStateMixin {
-  late final _t = AnimationController(vsync: this, duration: const Duration(seconds: 6));
-  late final _frames = _Steps(_t, 120); // 20 frames a second is plenty for slow motion, and easy on weak phones
+class _LivingSceneState extends State<LivingScene> with WidgetsBindingObserver {
+  // A timer, not a Ticker: a Ticker makes Flutter draw 60 frames a second for a scene that
+  // changes a dozen times, which kept a one-core phone 80% busy while nobody touched the screen.
+  final _t = ValueNotifier<double>(0); // 0..1 over a 6-second loop
+  Timer? _timer;
+  bool _visible = true, _resumed = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    _resumed = s == AppLifecycleState.resumed;
+    _sync();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    MediaQuery.of(context).disableAnimations ? _t.stop() : _t.repeat();
+    _visible = TickerMode.of(context) && !MediaQuery.of(context).disableAnimations;
+    _sync();
+  }
+
+  void _sync() {
+    if (!(_visible && _resumed)) {
+      _timer?.cancel();
+      _timer = null; // so the next show starts a fresh 20 seconds
+    } else {
+      // 12 frames a second: the motion is slow, so this looks the same and halves the work.
+      // It moves for 20 seconds each time the screen shows, then holds still: no battery spent while the phone sits open.
+      _timer ??= Timer.periodic(const Duration(milliseconds: 80), (tm) {
+        _t.value = (_t.value + 80 / 6000) % 1;
+        if (tm.tick >= 250) tm.cancel();
+      });
+    }
   }
 
   @override
   void dispose() {
-    _frames.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    _timer?.cancel();
     _t.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) => Stack(fit: StackFit.expand, children: [
-        RepaintBoundary(
-          child: CustomPaint(painter: _ScenePainter(widget.scene, widget.sky ?? skyFor(DateTime.now()), _t, _frames)),
-        ),
+        // Moving sky behind, still buildings cached in the middle, moving lights in front:
+        // the still layer is drawn once instead of every frame.
+        for (final l in _Layer.values)
+          RepaintBoundary(
+            child: CustomPaint(painter: _ScenePainter(widget.scene, widget.sky ?? skyFor(DateTime.now()), _t, l)),
+          ),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.transparent, C.bg], stops: [0, .62, 1]),
@@ -334,34 +372,12 @@ class _LivingSceneState extends State<LivingScene> with SingleTickerProviderStat
       ]);
 }
 
-/// Notifies only when [t] crosses one of [n] steps per cycle.
-class _Steps extends ChangeNotifier {
-  final Animation<double> t;
-  final int n;
-  int _last = -1;
-  _Steps(this.t, this.n) {
-    t.addListener(_tick);
-  }
-  void _tick() {
-    final k = (t.value * n).floor();
-    if (k != _last) {
-      _last = k;
-      notifyListeners();
-    }
-  }
-
-  @override
-  void dispose() {
-    t.removeListener(_tick);
-    super.dispose();
-  }
-}
-
 class _ScenePainter extends CustomPainter {
   final Scene scene;
   final List<Color> sky;
-  final Animation<double> t;
-  _ScenePainter(this.scene, this.sky, this.t, Listenable frames) : super(repaint: frames);
+  final ValueListenable<double> t;
+  final _Layer layer;
+  _ScenePainter(this.scene, this.sky, this.t, this.layer) : super(repaint: layer == _Layer.still ? null : t);
 
   static final _stars = List.generate(70, (i) {
     final r = Random(i * 7 + 3);
@@ -373,28 +389,37 @@ class _ScenePainter extends CustomPainter {
     final v = t.value * 2 * pi;
     final r = Offset.zero & s;
     canvas.clipRect(r);
-    canvas.drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: sky).createShader(r));
-    final night = sky.first.computeLuminance() < .02;
-
-    // stars
-    final star = Paint();
-    for (final (x, y, size, phase) in _stars) {
-      final a = (night ? .35 : .12) + .45 * (.5 + .5 * sin(v + phase));
-      canvas.drawCircle(Offset(x * s.width, y * s.height), size, star..color = Colors.white.withValues(alpha: a.clamp(0, 1) * (night ? 1 : .35)));
-    }
-
-    switch (scene) {
-      case Scene.mosque:
-        _moonGlow(canvas, Offset(s.width * .24, s.height * .26), s.width * .07, v);
-        _skyline(canvas, s, s.height * .86);
-        _lanterns(canvas, s, v, [(.1, .34), (.88, .42), (.76, .22)]);
-      case Scene.kaaba:
-        _moonGlow(canvas, Offset(s.width * .86, s.height * .25), s.width * .05, v);
-        _haram(canvas, s, v);
-        _lanterns(canvas, s, v, [(.1, .3), (.9, .3)]);
-      case Scene.mihrab:
-        _mihrab(canvas, s, v);
-        _lanterns(canvas, s, v, [(.12, .38), (.88, .38)]);
+    switch (layer) {
+      case _Layer.back:
+        canvas.drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: sky).createShader(r));
+        final night = sky.first.computeLuminance() < .02;
+        final star = Paint();
+        for (final (x, y, size, phase) in _stars) {
+          final a = (night ? .35 : .12) + .45 * (.5 + .5 * sin(v + phase));
+          canvas.drawCircle(Offset(x * s.width, y * s.height), size, star..color = Colors.white.withValues(alpha: a.clamp(0, 1) * (night ? 1 : .35)));
+        }
+        if (scene == Scene.mosque) _moonGlow(canvas, Offset(s.width * .24, s.height * .26), s.width * .07, v);
+        if (scene == Scene.kaaba) _moonGlow(canvas, Offset(s.width * .86, s.height * .25), s.width * .05, v);
+      case _Layer.still:
+        switch (scene) {
+          case Scene.mosque:
+            _skyline(canvas, s, s.height * .86);
+          case Scene.kaaba:
+            _haram(canvas, s);
+          case Scene.mihrab:
+            _mihrab(canvas, s);
+        }
+      case _Layer.front:
+        switch (scene) {
+          case Scene.mosque:
+            _lanterns(canvas, s, v, [(.1, .34), (.88, .42), (.76, .22)]);
+          case Scene.kaaba:
+            _kiswaSweep(canvas, s, v);
+            _lanterns(canvas, s, v, [(.1, .3), (.9, .3)]);
+          case Scene.mihrab:
+            _mihrabGlow(canvas, s, v);
+            _lanterns(canvas, s, v, [(.12, .38), (.88, .38)]);
+        }
     }
   }
 
@@ -465,7 +490,7 @@ class _ScenePainter extends CustomPainter {
   }
 
   /// Arcades of the Haram behind a Kaaba in three-quarter view.
-  void _haram(Canvas c, Size s, double v) {
+  void _haram(Canvas c, Size s) {
     final w = s.width, h = s.height;
     final base = h * .9;
     // arcade
@@ -497,44 +522,71 @@ class _ScenePainter extends CustomPainter {
     c.drawPath(Path()..moveTo(cx - k * .62, by - k * .76)..lineTo(cx + k * .08, by - k * .66)..lineTo(cx + k * .08, by - k * .58)..lineTo(cx - k * .62, by - k * .68)..close(), band);
     c.drawPath(Path()..moveTo(cx + k * .08, by - k * .66)..lineTo(cx + k * .6, by - k * .83)..lineTo(cx + k * .6, by - k * .75)..lineTo(cx + k * .08, by - k * .58)..close(), band);
     c.drawPath(Path()..moveTo(cx - k * .3, by - k * .42)..lineTo(cx - k * .12, by - k * .39)..lineTo(cx - k * .12, by - k * .1)..lineTo(cx - k * .3, by - k * .13)..close(), band);
-    // a soft light sweeping over the kiswa
+  }
+
+  // The star lattice is the same every frame; built once per size instead of a few hundred paths per frame.
+  static Path? _latticePath;
+  static Size? _latticeSize;
+  static Path _lattice(Size s) {
+    if (_latticeSize == s) return _latticePath!;
+    final p = Path();
+    for (var y = 0.0; y < s.height + 30; y += 30) {
+      for (var x = (y ~/ 30).isEven ? 0.0 : 15.0; x < s.width + 30; x += 30) {
+        for (var i = 0; i < 16; i++) {
+          final a = i * pi / 8, rr = i.isEven ? 9.0 : 6.8;
+          final o = Offset(x + cos(a) * rr, y + sin(a) * rr);
+          i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+        }
+        p.close();
+      }
+    }
+    _latticeSize = s;
+    return _latticePath = p;
+  }
+
+  /// A soft light sweeping over the kiswa.
+  void _kiswaSweep(Canvas c, Size s, double v) {
+    final w = s.width, h = s.height;
+    final k = w * .26, cx = w / 2, by = h * .9 + 2;
+    final front = Path()..moveTo(cx - k * .62, by - k * .95)..lineTo(cx + k * .08, by - k * .85)..lineTo(cx + k * .08, by)..lineTo(cx - k * .62, by - k * .08)..close();
     final sweep = (sin(v) + 1) / 2;
     c.drawPath(front, Paint()..shader = LinearGradient(colors: [Colors.transparent, Colors.white.withValues(alpha: .06), Colors.transparent], stops: [(sweep - .15).clamp(0, 1), sweep, (sweep + .15).clamp(0, 1)]).createShader(Rect.fromLTRB(cx - k * .62, by - k, cx + k * .08, by)));
   }
 
-  /// A pointed arch with a star lattice, like a mihrab.
-  void _mihrab(Canvas c, Size s, double v) {
+  /// The outline of a pointed arch, like a mihrab.
+  static Path _mihrabArch(Size s) {
     final w = s.width, h = s.height;
-    final outer = Path()
+    return Path()
       ..moveTo(w * .14, h)
       ..lineTo(w * .14, h * .48)
       ..quadraticBezierTo(w * .14, h * .14, w * .5, h * .04)
       ..quadraticBezierTo(w * .86, h * .14, w * .86, h * .48)
       ..lineTo(w * .86, h)
       ..close();
+  }
+
+  void _mihrabGlow(Canvas c, Size s, double v) {
+    final w = s.width, h = s.height;
+    c.save();
+    c.clipPath(_mihrabArch(s));
+    final glow = Rect.fromCircle(center: Offset(w / 2, h * .55), radius: w * .4);
+    c.drawCircle(glow.center, glow.width / 2, Paint()..shader = RadialGradient(colors: [C.gold.withValues(alpha: .22 + .05 * sin(v)), Colors.transparent]).createShader(glow));
+    c.restore();
+  }
+
+  /// The mihrab with its star lattice; drawn once into the still layer.
+  void _mihrab(Canvas c, Size s) {
+    final outer = _mihrabArch(s);
     c.drawPath(outer, Paint()..color = const Color(0xFF0A1C16).withValues(alpha: .85));
     c.save();
     c.clipPath(outer);
-    final lattice = Paint()..style = PaintingStyle.stroke..strokeWidth = .7..color = C.gold.withValues(alpha: .13 + .05 * sin(v));
-    for (var y = 0.0; y < h + 30; y += 30) {
-      for (var x = (y ~/ 30).isEven ? 0.0 : 15.0; x < w + 30; x += 30) {
-        final p = Path();
-        for (var i = 0; i < 16; i++) {
-          final a = i * pi / 8, rr = i.isEven ? 9.0 : 6.8;
-          final o = Offset(x + cos(a) * rr, y + sin(a) * rr);
-          i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
-        }
-        c.drawPath(p..close(), lattice);
-      }
-    }
-    final glow = Rect.fromCircle(center: Offset(w / 2, h * .55), radius: w * .4);
-    c.drawCircle(glow.center, glow.width / 2, Paint()..shader = RadialGradient(colors: [C.gold.withValues(alpha: .22 + .05 * sin(v)), Colors.transparent]).createShader(glow));
+    c.drawPath(_lattice(s), Paint()..style = PaintingStyle.stroke..strokeWidth = .7..color = C.gold.withValues(alpha: .15));
     c.restore();
     c.drawPath(outer, Paint()..style = PaintingStyle.stroke..strokeWidth = 2..shader = _goldGrad.createShader(Offset.zero & s));
   }
 
   @override
-  bool shouldRepaint(_ScenePainter o) => o.scene != scene || o.sky != sky;
+  bool shouldRepaint(_ScenePainter o) => o.scene != scene || o.sky != sky || o.layer != layer;
 }
 
 /// The day as an arc from Fajr (right) to Isha (left), a dot per prayer and the sun or moon at "now".
