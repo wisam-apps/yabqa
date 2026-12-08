@@ -15,6 +15,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.png">
 <link rel="preload" as="image" href="hero.webp">
+<link rel="preload" as="font" type="font/woff2" href="f/tajawal-medium.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="f/ruqaa.woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication",
  "name":"يبقى - قرآن وأذكار ومواقيت الصلاة","alternateName":["Yabqa","يبقى"],
@@ -27,18 +29,24 @@
 </script>
 <style>
   /* Light on purpose: no web fonts, no canvas, no blur filters; only cheap transform/opacity animations. */
+  /* Fonts are the app's own (Tajawal, Aref Ruqaa), cut down to this page's letters only (~20 KB).
+     shortcut: new text with new letters needs the fonts cut again (pyftsubset --text-file), or those letters fall back to the system font. */
+  @font-face{font-family:T;src:url(f/tajawal-medium.woff2) format("woff2");font-weight:400 600;font-display:swap}
+  @font-face{font-family:T;src:url(f/tajawal-bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+  @font-face{font-family:R;src:url(f/ruqaa.woff2) format("woff2");font-display:swap}
   :root{--bg:#17332B;--card:#24443A;--gold:#E3B47C;--text:#F5EEDF;--line:rgba(227,180,124,.3)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:T,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
   main{min-height:100svh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:48px 20px;
        background:linear-gradient(180deg,rgba(23,51,43,.5),var(--bg) 85%),url(hero.webp) center top/cover no-repeat}
   .text{flex:1 1 320px;max-width:460px;text-align:center}
   .icon{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(227,180,124,.3)}
-  h1{color:var(--gold);font-size:clamp(2.6rem,9vw,4rem);line-height:1.2;margin:14px 0 0}
+  h1{font-family:R,T,serif;font-weight:400;color:var(--gold);font-size:clamp(3.4rem,12vw,5rem);line-height:1.25;margin:10px 0 0}
   .en{opacity:.7;margin:0 0 18px;font-size:.9rem}
-  .about{margin:0 0 18px;font-size:1.05rem}
+  .about{margin:0 0 18px;font-size:1.1rem}
+  .about b{display:block;color:var(--gold);font-size:1.3rem;margin-bottom:4px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 24px;padding:0;list-style:none}
   .chips li{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.9rem;background:rgba(36,68,58,.7)}
   .btn{position:relative;overflow:hidden;display:inline-block;background:var(--gold);color:var(--bg);font-weight:800;font-size:1.1rem;
@@ -73,7 +81,7 @@
     <img class="icon" src="icon.webp" alt="أيقونة تطبيق يبقى" width="96" height="96">
     <h1>يبقى</h1>
     <p class="en" lang="en" dir="ltr">Yabqa · Quran, Azkar &amp; Prayer Times</p>
-    <p class="about">تطبيق أندرويد مجاني، صدقة جارية. فيهو القرآن كاملاً بتلاوات قرّاء سودانيين، ومواقيت الصلاة مع الأذان، والأذكار والأدعية، وتحديات يومية تعينك على الثبات.</p>
+    <p class="about"><b>صدقة جارية في جوالك</b><br>القرآن بأصوات قرّاء سودانيين ومواقيت الصلاة مع الأذان والأذكار والأدعية وتحديات يومية تعينك على الثبات</p>
     <ul class="chips"><li>مجاني</li><li>بدون إعلانات</li><li>يشتغل بدون نت</li></ul>
     <div>
       <a class="btn" href="https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm64.apk">حمّل التطبيق مجاناً</a>
