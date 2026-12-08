@@ -1,0 +1,6 @@
+# raw downloads; regenerate app/assets with tools/prepare_data.py
+_downloads/
+# signing keys must never be committed; back them up separately
+*.jks
+*.keystore
+key.properties
