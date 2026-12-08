@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يبقى - قرآن وأذكار ومواقيت الصلاة | Yabqa</title>
-<meta name="description" content="يبقى تطبيق أندرويد مجاني، صدقة جارية وبلا إعلانات: القرآن كاملاً بدون إنترنت بتلاوات قرّاء سودانيين، أذكار وأدعية، مواقيت الصلاة وتنبيه الأذان. تطبيق تم صنعه بواسطة وسام.">
+<meta name="description" content="يبقى تطبيق أندرويد مجاني، صدقة جارية وبلا إعلانات: القرآن كاملاً بتلاوات قرّاء سودانيين، مواقيت الصلاة والأذان، الأذكار والأدعية. تطبيق تم صنعه بواسطة وسام.">
 <meta name="google-site-verification" content="p4kPQNYkL5YeIQ6k0XBQ-UGKPZv8vO0KkiCFlEPW2sQ">
 <link rel="canonical" href="https://wisam-apps.github.io/yabqa/">
 <meta name="theme-color" content="#17332B">
@@ -13,338 +13,103 @@
 <meta property="og:image" content="https://wisam-apps.github.io/yabqa/icon.png">
 <meta property="og:url" content="https://wisam-apps.github.io/yabqa/">
 <meta property="og:type" content="website">
-<link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<link rel="preload" as="image" href="hero.webp">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "يبقى - قرآن وأذكار ومواقيت الصلاة",
-  "alternateName": ["Yabqa", "Yabqa - Quran, Azkar & Prayer Times", "يبقى"],
-  "operatingSystem": "Android",
-  "applicationCategory": "LifestyleApplication",
-  "inLanguage": "ar",
-  "description": "تطبيق أندرويد مجاني، صدقة جارية وبلا إعلانات: القرآن كاملاً بدون إنترنت، أذكار وأدعية، مواقيت الصلاة وتنبيه الأذان.",
-  "image": "https://wisam-apps.github.io/yabqa/icon.png",
-  "url": "https://wisam-apps.github.io/yabqa/",
-  "downloadUrl": "https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm64.apk",
-  "softwareVersion": "1.0.1",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "author": {
-    "@type": "Person",
-    "name": "وسام",
-    "alternateName": "Wisam",
-    "sameAs": ["https://www.instagram.com/wisam_app7/", "https://www.facebook.com/wisam.app7"]
-  }
-}
+{"@context":"https://schema.org","@type":"MobileApplication",
+ "name":"يبقى - قرآن وأذكار ومواقيت الصلاة","alternateName":["Yabqa","يبقى"],
+ "operatingSystem":"Android","applicationCategory":"LifestyleApplication","inLanguage":"ar",
+ "description":"تطبيق أندرويد مجاني، صدقة جارية وبلا إعلانات: القرآن كاملاً، مواقيت الصلاة والأذان، الأذكار والأدعية.",
+ "url":"https://wisam-apps.github.io/yabqa/","image":"https://wisam-apps.github.io/yabqa/icon.png",
+ "downloadUrl":"https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm64.apk","softwareVersion":"1.0.1",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "author":{"@type":"Person","name":"وسام","alternateName":"Wisam","sameAs":["https://www.instagram.com/wisam_app7/","https://www.facebook.com/wisam.app7"]}}
 </script>
 <style>
-  :root{
-    --bg:#17332B; --card:#24443A; --gold:#E3B47C; --cream:#F3E9D8; --text:#F5EEDF;
-    --glass:rgba(36,68,58,.55); --line:rgba(227,180,124,.25);
-  }
+  /* Light on purpose: no web fonts, no canvas, no blur filters; only cheap transform/opacity animations. */
+  :root{--bg:#17332B;--card:#24443A;--gold:#E3B47C;--text:#F5EEDF;--line:rgba(227,180,124,.3)}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+  main{min-height:100svh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:48px 20px;
+       background:linear-gradient(180deg,rgba(23,51,43,.5),var(--bg) 85%),url(hero.webp) center top/cover no-repeat}
+  .text{flex:1 1 320px;max-width:460px;text-align:center}
+  .icon{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(227,180,124,.3)}
+  h1{color:var(--gold);font-size:clamp(2.6rem,9vw,4rem);line-height:1.2;margin:14px 0 0}
+  .en{opacity:.7;margin:0 0 18px;font-size:.9rem}
+  .about{margin:0 0 18px;font-size:1.05rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 24px;padding:0;list-style:none}
+  .chips li{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.9rem;background:rgba(36,68,58,.7)}
+  .btn{position:relative;overflow:hidden;display:inline-block;background:var(--gold);color:var(--bg);font-weight:800;font-size:1.1rem;
+       padding:14px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(227,180,124,.35);transition:transform .2s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5),transparent 70%);transform:translateX(-120%);animation:sweep 4s 1.2s infinite}
+  .old{display:block;margin-top:12px;font-size:.88rem;color:var(--gold)}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:80px 20px 60px;isolation:isolate;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-3;background:url(hero.jpg) center/cover;transform:scale(1.1);filter:saturate(1.1)}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-2;background:
-      radial-gradient(60% 50% at 50% 35%,rgba(227,180,124,.18),transparent 70%),
-      linear-gradient(180deg,rgba(23,51,43,.55),rgba(23,51,43,.85) 60%,var(--bg))}
-  #stars{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .hero-inner{display:flex;align-items:center;gap:56px;max-width:1100px;width:100%;flex-wrap:wrap;justify-content:center}
-  .hero-text{flex:1 1 380px;text-align:center}
-  .icon{width:112px;height:112px;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(227,180,124,.35);animation:float 6s ease-in-out infinite}
-  h1{font-family:"Aref Ruqaa",serif;font-size:clamp(3.2rem,9vw,5.5rem);line-height:1.2;margin:18px 0 0;
-     background:linear-gradient(100deg,#b8874f 0%,var(--gold) 30%,#fff3dc 50%,var(--gold) 70%,#b8874f 100%);
-     background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-  .tag{font-size:clamp(1.1rem,3vw,1.4rem);margin:6px 0 4px}
-  .rotate{display:inline-block;color:var(--gold);font-weight:800;min-width:7ch;transition:opacity .4s,transform .4s}
-  .rotate.out{opacity:0;transform:translateY(-10px)}
-  .en{opacity:.7;margin:0 0 26px;font-size:.95rem}
-  .badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
-  .pill.gold{background:var(--gold);color:var(--bg);box-shadow:0 10px 30px rgba(227,180,124,.35)}
-  .pill.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
-  .pill:hover{transform:translateY(-3px)}
-  .pill.gold:hover{box-shadow:0 16px 40px rgba(227,180,124,.5)}
-  .small{font-size:.85rem;opacity:.8;margin-top:14px}
-  .small a{color:var(--gold)}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--bg);animation:pulse 1.6s infinite}
-  .scroll-hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;opacity:.6;font-size:.85rem;animation:bob 2s ease-in-out infinite}
-
-  /* ---------- Phone: the app demo, screens + taps (no video) ---------- */
-  .phone{flex:0 0 auto;width:270px;height:574px;border-radius:44px;padding:10px;background:linear-gradient(145deg,#2e4d43,#0f231d);
-         box-shadow:0 0 0 2px rgba(227,180,124,.35),0 40px 80px rgba(0,0,0,.5);transform:perspective(900px) rotateY(-14deg) rotateX(4deg);
-         transition:transform .2s ease-out}
-  .screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#17332B}
-  .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(-30%);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s}
+  .phone{width:240px;height:510px;border-radius:40px;padding:9px;background:#0f231d;box-shadow:0 0 0 2px var(--line),0 30px 60px rgba(0,0,0,.45)}
+  .screen{position:relative;height:100%;border-radius:32px;overflow:hidden;background:var(--card)}
+  .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(-25%);transition:transform .5s ease,opacity .5s}
   .screen img.on{opacity:1;transform:none}
-  .screen img.gone{opacity:0;transform:translateX(30%) scale(.96)}
-  .tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(243,233,216,.55);box-shadow:0 0 0 2px rgba(255,255,255,.7);opacity:0;pointer-events:none;z-index:2}
-  .tap.go{animation:tap .7s ease-out}
-  @keyframes tap{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
 
-  /* ---------- Sections ---------- */
-  section{max-width:1100px;margin:auto;padding:90px 20px}
-  .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.5px;text-align:center;margin:0}
-  h2{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center;margin:4px 0 40px;line-height:1.3}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:26px 22px;backdrop-filter:blur(10px);overflow:hidden;transition:transform .3s,border-color .3s}
-  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(227,180,124,.16),transparent 60%);opacity:0;transition:opacity .3s}
-  .card:hover{transform:translateY(-6px);border-color:rgba(227,180,124,.6)}
-  .card:hover::before{opacity:1}
-  .card .ic{font-size:2rem;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(227,180,124,.12);margin-bottom:12px}
-  .card h3{margin:0 0 6px;font-size:1.2rem;color:var(--cream)}
-  .card p{margin:0;opacity:.82;font-size:.98rem}
+  footer{text-align:center;padding:28px 20px 40px;border-top:1px solid var(--line)}
+  .socials{display:flex;gap:12px;justify-content:center;margin:0 0 14px}
+  .socials a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:background .2s,color .2s}
+  .socials a:hover{background:var(--gold);color:var(--bg)}
+  .socials svg{width:20px;height:20px;fill:currentColor}
+  footer b{color:var(--gold)}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;text-align:center}
-  .stat{padding:28px 10px;border-radius:22px;background:linear-gradient(160deg,rgba(227,180,124,.14),rgba(36,68,58,.4));border:1px solid var(--line)}
-  .stat b{display:block;font-size:2.8rem;color:var(--gold);line-height:1.1}
-
-  .sadaqah{text-align:center;background:radial-gradient(70% 90% at 50% 0%,rgba(227,180,124,.15),transparent 70%);border-radius:32px}
-  .ayah{font-family:"Aref Ruqaa",serif;font-size:clamp(1.6rem,4.5vw,2.4rem);color:var(--gold);margin:0 0 10px;line-height:1.6}
-
-  footer{text-align:center;padding:50px 20px 60px;border-top:1px solid var(--line)}
-  .socials{display:flex;gap:14px;justify-content:center;margin:16px 0 22px}
-  .soc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:transform .25s,background .25s}
-  .soc:hover{transform:translateY(-4px) rotate(-6deg);background:var(--gold);color:var(--bg)}
-  .soc svg{width:22px;height:22px;fill:currentColor}
-  .made{font-size:1.1rem}
-  .made b{color:var(--gold)}
-
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.in{opacity:1;transform:none}
-
-
-  /* ---------- Motion: intro, parallax, shine, reveals ---------- */
-  .progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:50;background:linear-gradient(90deg,#b8874f,var(--gold),#fff3dc);transform-origin:right;transform:scaleX(var(--p,0))}
-  .hero::before{transform:scale(1.1) translateY(calc(var(--sy,0) * 1px))}
-  .hero-text > *{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-  .hero-text > :nth-child(2){animation-delay:.15s} .hero-text > :nth-child(3){animation-delay:.3s}
-  .hero-text > :nth-child(4){animation-delay:.4s} .hero-text > :nth-child(5){animation-delay:.55s} .hero-text > :nth-child(6){animation-delay:.7s}
-  .hero-text > .icon{animation:pop 1s cubic-bezier(.3,1.6,.5,1) both,float 6s 1s ease-in-out infinite}
-  .phone{animation:phoneIn 1.3s .35s cubic-bezier(.2,.8,.2,1) both}
-  .pill.gold{position:relative;overflow:hidden}
-  .pill.gold::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.6s 1.5s ease-in-out infinite}
-  h2.reveal::after{content:"";display:block;width:80px;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform 1s .35s cubic-bezier(.2,.8,.2,1)}
-  h2.reveal.in::after{transform:scaleX(1)}
-  .grid{perspective:1000px}
-  .card.reveal{transform:translateY(50px) rotateX(14deg) scale(.95)}
-  .card.reveal.in{transform:none}
-  .card.reveal.in:hover{transform:translateY(-6px)}
-  .card:hover .ic{animation:wiggle .6s ease}
-  .stat.reveal{transform:scale(.8) translateY(20px)}
-  .stat.reveal.in{transform:none;transition-timing-function:cubic-bezier(.3,1.5,.5,1)}
-  .stat b{transition:text-shadow .4s}
-  .stat.in b{text-shadow:0 0 24px rgba(227,180,124,.45)}
-  .ayah{background:linear-gradient(100deg,#b8874f 0%,var(--gold) 30%,#fff3dc 50%,var(--gold) 70%,#b8874f 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
-  .sadaqah.reveal{transform:scale(.94);filter:blur(6px)}
-  .sadaqah.reveal.in{transform:none;filter:none;transition:opacity 1s,transform 1s,filter 1s}
-  footer .soc{animation:rise .8s both}
-  footer .soc:nth-child(2){animation-delay:.15s}
-  @keyframes rise{from{opacity:0;transform:translateY(26px)}}
-  @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
-  @keyframes phoneIn{from{opacity:0;translate:0 80px;scale:.9}}
-  @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
-  @keyframes wiggle{30%{transform:rotate(-10deg) scale(1.12)}60%{transform:rotate(8deg) scale(1.08)}}
-
-  @keyframes float{50%{transform:translateY(-12px)}}
-  @keyframes shine{to{background-position:-250% center}}
-  @keyframes pulse{50%{opacity:.3}}
-  @keyframes bob{50%{transform:translateY(6px)}}
-
-  @media (max-width:720px){ .phone{transform:none;width:250px;height:510px} .hero-inner{gap:40px} }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    html{scroll-behavior:auto}
-  }
+  .text > *,.phone{animation:rise .7s ease both}
+  .text > :nth-child(2){animation-delay:.1s}.text > :nth-child(3){animation-delay:.15s}.text > :nth-child(4){animation-delay:.2s}
+  .text > :nth-child(5){animation-delay:.25s}.text > :nth-child(6){animation-delay:.3s}.phone{animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+  @keyframes sweep{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<div class="progress" id="progress" aria-hidden="true"></div>
-<header class="hero" id="hero">
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <div class="hero-text">
-      <img class="icon" src="icon.png" alt="أيقونة تطبيق يبقى" width="112" height="112">
-      <h1>يبقى</h1>
-      <p class="tag">رفيقك اليومي في <span class="rotate" id="rotate">القرآن</span></p>
-      <p class="en" lang="en" dir="ltr">Yabqa · Quran, Azkar &amp; Prayer Times</p>
-      <div class="badges">
-        <a class="pill gold" href="https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm64.apk"><span class="dot"></span> حمّل التطبيق مجاناً</a>
-        <a class="pill ghost" href="#features">اعرف أكتر ↓</a>
-      </div>
-      <p class="small">أندرويد · مجاني · بدون إعلانات<br><a href="https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm32.apk">جوالك قديم؟ حمّل النسخة دي</a></p>
-    </div>
-
-    <div class="phone" id="phone" role="img" aria-label="عرض لشاشات تطبيق يبقى: الرئيسية، القرآن، الصلاة، التحديات، القبلة، والصدقة الجارية">
-      <div class="screen" id="screen">
-        <img src="s/home.webp" class="on" alt="" width="300" height="669">
-        <span class="tap" id="tap"></span>
-      </div>
+<main>
+  <div class="text">
+    <img class="icon" src="icon.webp" alt="أيقونة تطبيق يبقى" width="96" height="96">
+    <h1>يبقى</h1>
+    <p class="en" lang="en" dir="ltr">Yabqa · Quran, Azkar &amp; Prayer Times</p>
+    <p class="about">تطبيق أندرويد مجاني، صدقة جارية. فيهو القرآن كاملاً بتلاوات قرّاء سودانيين، ومواقيت الصلاة مع الأذان، والأذكار والأدعية، وتحديات يومية تعينك على الثبات.</p>
+    <ul class="chips"><li>مجاني</li><li>بدون إعلانات</li><li>يشتغل بدون نت</li></ul>
+    <div>
+      <a class="btn" href="https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm64.apk">حمّل التطبيق مجاناً</a>
+      <a class="old" href="https://github.com/wisam-apps/yabqa/releases/latest/download/yabqa-arm32.apk">جوالك قديم؟ حمّل النسخة دي</a>
     </div>
   </div>
-  <span class="scroll-hint" aria-hidden="true">↓</span>
-</header>
 
-<main>
-  <section id="features">
-    <p class="eyebrow reveal">جوّا التطبيق</p>
-    <h2 class="reveal">كل اللي محتاجو في مكان واحد</h2>
-    <div class="grid">
-      <article class="card reveal"><div class="ic">📖</div><h3>القرآن كاملاً</h3><p>بالرسم العثماني، ويشتغل بدون إنترنت.</p></article>
-      <article class="card reveal"><div class="ic">🎧</div><h3>قرّاء سودانيين</h3><p>تلاوات أربعة قرّاء سودانيين، برواية الدوري وحفص.</p></article>
-      <article class="card reveal"><div class="ic">🕌</div><h3>مواقيت الصلاة</h3><p>حسب موقعك، مع تنبيه الأذان لكل صلاة.</p></article>
-      <article class="card reveal"><div class="ic">🌙</div><h3>أذكار وأدعية</h3><p>أذكار الصباح والمساء والنوم، وأدعية من القرآن ومن حصن المسلم.</p></article>
-      <article class="card reveal"><div class="ic">🔎</div><h3>أحاديث وبحث ذكي</h3><p>بحث في الأحاديث يشتغل بدون إنترنت، ويتجاهل التشكيل والهمزات.</p></article>
-      <article class="card reveal"><div class="ic">🔥</div><h3>تحديات يومية</h3><p>زي تحدي الفجر 14 يوم، والتطبيق يحسب أيامك المتتالية.</p></article>
+  <div class="phone" role="img" aria-label="شاشات من تطبيق يبقى: الرئيسية، القرآن، الصلاة، التحديات">
+    <div class="screen" id="screen">
+      <img src="s/home.webp" class="on" alt="" width="300" height="669">
     </div>
-  </section>
-
-  <section>
-    <div class="stats">
-      <div class="stat reveal"><b data-to="114">0</b>سورة</div>
-      <div class="stat reveal"><b data-to="4">0</b>قرّاء سودانيين</div>
-      <div class="stat reveal"><b data-to="0">0</b>إعلانات</div>
-      <div class="stat reveal"><b data-to="0">0</b>جنيه، مجاني تماماً</div>
-    </div>
-  </section>
-
-  <section class="sadaqah reveal">
-    <p class="ayah">صدقة جارية</p>
-    <p>يبقى اتعمل عشان الأجر يبقى. بلا إعلانات، وبلا مشتريات داخل التطبيق، وبلا أي حاجة تشغلك عن ذكرك.</p>
-  </section>
+  </div>
 </main>
 
 <footer>
-  <p>تابعونا</p>
   <div class="socials">
-    <a class="soc" href="https://www.instagram.com/wisam_app7/" rel="me" aria-label="إنستغرام">
-      <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1-4.4.2-5.8 1.6-5.9 5.9C2 9 2 9.3 2 12s0 3.1.1 4.1c.1 4.3 1.6 5.7 5.9 5.9 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.3-.2 5.7-1.6 5.9-5.9.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.3-1.6-5.7-5.9-5.9C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 3.2.1 4 1 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 3.1-.9 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-3.2-.1-4-1-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 4.8 4.8 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>
-    </a>
-    <a class="soc" href="https://www.facebook.com/wisam.app7" rel="me" aria-label="فيسبوك">
-      <svg viewBox="0 0 24 24"><path d="M14 8.5V6.7c0-.8.2-1.2 1.4-1.2H17V2.2C16.7 2.1 15.6 2 14.4 2 11.8 2 10 3.6 10 6.4v2.1H7.3v3.7H10V22h4v-9.8h3.1l.5-3.7H14z"/></svg>
-    </a>
+    <a href="https://www.instagram.com/wisam_app7/" rel="me" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1-4.4.2-5.8 1.6-5.9 5.9C2 9 2 9.3 2 12s0 3.1.1 4.1c.1 4.3 1.6 5.7 5.9 5.9 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.3-.2 5.7-1.6 5.9-5.9.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.3-1.6-5.7-5.9-5.9C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 3.2.1 4 1 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 3.1-.9 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-3.2-.1-4-1-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 4.8 4.8 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg></a>
+    <a href="https://www.facebook.com/wisam.app7" rel="me" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.7c0-.8.2-1.2 1.4-1.2H17V2.2C16.7 2.1 15.6 2 14.4 2 11.8 2 10 3.6 10 6.4v2.1H7.3v3.7H10V22h4v-9.8h3.1l.5-3.7H14z"/></svg></a>
   </div>
-  <p class="made">تطبيق تم صنعه بواسطة <b>وسام</b> 🇸🇩</p>
+  <p>تطبيق تم صنعه بواسطة <b>وسام</b> 🇸🇩</p>
 </footer>
 
 <script>
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // rotating word in the tagline
-  const words = ['القرآن', 'الأذكار', 'الصلاة', 'الدعاء'];
-  const rot = document.getElementById('rotate');
-  let wi = 0;
-  if (!calm) setInterval(() => {
-    rot.classList.add('out');
-    setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 400);
-  }, 2400);
-
-  // app demo: [screen, tap x%, tap y%] -> the tap on each screen leads to the next one
-  const demo = [['home',70,96],['quran',50,96],['prayer',30,96],['challenges',50,45],['challenge',10,96],['qibla',50,55],['mood',50,70],['sadaqah',90,96]];
-  const screen = document.getElementById('screen'), tap = document.getElementById('tap');
-  const imgs = demo.map(([n], i) => {
-    if (i === 0) return screen.querySelector('img');
-    const im = new Image(300, 669); im.alt = ''; im.decoding = 'async';
-    addEventListener('load', () => im.src = 's/' + n + '.webp'); // load the rest after the page, so first paint stays light
-    screen.insertBefore(im, tap); return im;
+  // Phone demo: 3 more screens, fetched only after the page has loaded, then a slow swap.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('load', () => {
+    const screen = document.getElementById('screen');
+    const imgs = [screen.querySelector('img')];
+    for (const n of ['quran', 'prayer', 'challenges']) {
+      const im = new Image(300, 669); im.alt = ''; im.src = 's/' + n + '.webp'; screen.append(im); imgs.push(im);
+    }
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
+    }, 3000);
   });
-  let cur = 0;
-  if (!calm) setInterval(() => {
-    const [, x, y] = demo[cur];
-    tap.style.left = x + '%'; tap.style.top = y + '%';
-    tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
-    setTimeout(() => {
-      const prev = imgs[cur]; cur = (cur + 1) % demo.length;
-      prev.classList.replace('on', 'gone');
-      imgs[cur].classList.remove('gone'); imgs[cur].classList.add('on');
-      setTimeout(() => prev.classList.remove('gone'), 600);
-    }, 450);
-  }, 2800);
-
-  // 3D tilt of the phone following the mouse
-  const phone = document.getElementById('phone');
-  if (!calm && matchMedia('(pointer:fine)').matches) addEventListener('mousemove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    phone.style.transform = `perspective(900px) rotateY(${-14 + x * 16}deg) rotateX(${4 - y * 10}deg)`;
-  });
-
-  // spotlight on cards
-  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', e.clientX - r.left + 'px');
-    c.style.setProperty('--my', e.clientY - r.top + 'px');
-  }));
-
-  // reveal on scroll + count-up numbers
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in');
-    const b = en.target.querySelector('[data-to]');
-    if (b) {
-      const to = +b.dataset.to, t0 = performance.now();
-      const step = t => { const p = Math.min((t - t0) / 1200, 1); b.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
-      calm ? b.textContent = to : requestAnimationFrame(step);
-    }
-    io.unobserve(en.target);
-  }), {threshold: .15});
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
-
-
-  // scroll: gold progress bar + slow parallax on the hero photo
-  const prog = document.getElementById('progress'), hero = document.getElementById('hero');
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      prog.style.setProperty('--p', max > 0 ? scrollY / max : 0);
-      if (!calm && scrollY < innerHeight) hero.style.setProperty('--sy', scrollY * .35);
-      ticking = false;
-    });
-  }, {passive: true});
-
-  // twinkling stars + rising gold embers in the hero
-  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
-  let stars = [], embers = [];
-  const newEmber = () => ({x: Math.random() * cv.width, y: cv.height * (1 + Math.random() * .3),
-    r: (Math.random() * 1.6 + .8) * devicePixelRatio, v: (Math.random() * .5 + .25) * devicePixelRatio, w: Math.random() * 6.28});
-  const size = () => {
-    cv.width = cv.offsetWidth * devicePixelRatio; cv.height = cv.offsetHeight * devicePixelRatio;
-    stars = Array.from({length: Math.round(cv.width * cv.height / 9000)}, () => ({
-      x: Math.random() * cv.width, y: Math.random() * cv.height * .7,
-      r: Math.random() * 1.3 * devicePixelRatio + .3, p: Math.random() * 6.28, s: Math.random() * .02 + .005}));
-    embers = Array.from({length: 18}, newEmber);
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (const s of stars) {
-      s.p += s.s;
-      ctx.globalAlpha = .35 + Math.sin(s.p) * .35;
-      ctx.fillStyle = '#F3E9D8';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
-    }
-    ctx.fillStyle = '#E3B47C';
-    for (const e of embers) {
-      e.y -= e.v; e.w += .02; e.x += Math.sin(e.w) * .3;
-      if (e.y < cv.height * .15) Object.assign(e, newEmber());
-      ctx.globalAlpha = Math.min(1, (e.y / cv.height - .15) * 1.5) * .7;
-      ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, 6.28); ctx.fill();
-    }
-    if (!calm) requestAnimationFrame(draw);
-  };
-  size(); draw(); addEventListener('resize', size);
 </script>
 </body>
 </html>
