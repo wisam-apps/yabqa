@@ -285,9 +285,10 @@ class _HomeScreenState extends State<HomeScreen> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
+                // plays once: a forever-repeating sparkle kept the whole home screen redrawing 60 times a second
                 const Icon(Icons.auto_awesome_rounded, size: 14, color: C.gold)
-                    .animate(onPlay: (c) => c.repeat(reverse: true))
-                    .scale(begin: const Offset(.8, .8), end: const Offset(1.15, 1.15), duration: 1200.ms),
+                    .animate()
+                    .scale(begin: const Offset(.6, .6), duration: 900.ms, curve: Curves.elasticOut),
                 const SizedBox(width: 4),
                 const Text('رفيقك يقترح', style: TextStyle(color: C.gold, fontSize: 12)),
               ]),
