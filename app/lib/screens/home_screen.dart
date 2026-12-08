@@ -51,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     HijriCalendar.setLocal('ar');
     final h = hijri(now);
     final note = dayNote(now);
+    final tip = suggest(now);
     final occasion = occasionOn(now);
     final active = challenges.where((c) => c.streak() > 0).toList();
 
@@ -76,7 +77,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     .animate()
                     .fadeIn(duration: 700.ms)
                     .slideX(begin: .08, curve: Curves.easeOutCubic),
-                if (note != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(note, style: const TextStyle(color: C.gold))),
               ]),
             ),
           ),
@@ -104,7 +104,21 @@ class _HomeScreenState extends State<HomeScreen> {
               ]),
             ).animate().fadeIn(duration: 450.ms).slideY(begin: .2, curve: Curves.easeOutCubic).then().shimmer(duration: 1400.ms, color: C.gold.withValues(alpha: .18)),
             const SizedBox(height: 12),
-            _companion(suggest(now)),
+            _companion(tip),
+            // shown in its own card: over the photo it could not be read
+            if (note != null && tip.id != 'fast') ...[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: C.card,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: C.gold.withValues(alpha: .5)),
+                ),
+                child: Text(note, style: const TextStyle(fontSize: 15, height: 1.5)),
+              ).animate().fadeIn(duration: 500.ms),
+            ],
             if (occasion != null) ...[
               const SizedBox(height: 12),
               Container(
